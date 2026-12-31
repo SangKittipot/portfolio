@@ -4,15 +4,28 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09111e;color:#f5f8ff;font:16px/1.6 "Segoe UI",Tahoma,sans-serif;--a:#69e4cd;--mut:#b2c1d7}main,header,footer{width:min(1200px,92%);margin:auto}header,footer,.row,.actions,button,nav{display:flex;align-items:center;gap:14px}header,footer,.row{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid #293548}header b{font-size:18px}nav{gap:4px}button,a{color:inherit;background:none;border:none;cursor:pointer;text-decoration:none;font:inherit}button,a.action{padding:9px 14px;border-radius:9px}nav button{font-size:14px;font-weight:700}nav button[aria-pressed=true]{background:#e3eefb;color:#09111e}a:hover,button:hover{color:var(--a)}small,footer,p{color:var(--mut)}.intro{margin:30px 0 23px}.intro strong,aside>small{font:600 13px monospace;letter-spacing:1.7px;color:var(--a)}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.2vw,46px);letter-spacing:-.025em;line-height:1.35;margin-top:5px}h2{font-size:28px;margin:14px 0 4px}.grid{display:grid;grid-template-columns:2.2fr 1fr;gap:32px}video{display:block;width:100%;aspect-ratio:16/9;background:#03070d;border-radius:14px;object-fit:contain}aside button{width:100%;text-align:left;border:1px solid #2a374c;background:#101c2d;margin:13px 0;padding:19px 15px;border-radius:13px;transition:background .2s}aside button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 11%,#0c1625);border-color:var(--c)}svg{width:30px;flex:none;color:var(--c)}aside span{flex:1}aside small{display:block}aside b{font-size:18px}i{font:14px monospace;color:var(--c)}.actions{flex-wrap:wrap;gap:9px;margin-top:20px}.action{background:#18263b;border:1px solid #31415a;font-size:14px}.action:first-child{background:var(--a);color:#09111e;font-weight:bold}#tech{color:var(--a);font:14px/1.8 monospace;margin-top:12px}footer{margin-top:36px;padding:18px 0;border-top:1px solid #293548;font-size:14px}#err{color:#ffbf99}#docs{display:inline-block;color:var(--a);margin-top:8px}#manual{width:100%}#num{color:var(--a);font:16px monospace}
 @media(max-width:820px){.grid{grid-template-columns:1fr;gap:15px}aside{grid-row:1;display:flex;gap:6px}aside>small,aside small,aside i{display:none}aside button{margin:0;padding:10px 3px;flex-direction:column;gap:4px;text-align:center}aside b{font-size:13px}svg{width:23px}header b{font-size:15px}nav button{padding:9px}header{padding:13px 0}.intro{margin:20px 0 16px}.actions{gap:6px}.action,a.action{padding:9px;font-size:13px}footer{font-size:12px}#num{display:none}}
+:root{color-scheme:dark}body{--bg:#09111e;--card:#121f31;--line:#30435a;background:var(--bg)}body.light{color-scheme:light;--bg:#f5f8fc;--card:white;--line:#ccd8e5;--mut:#445873;--a:#00665d;color:#132239}
+aside button,.action,dialog{background:var(--card);border:1px solid var(--line);color:inherit}
+aside button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 11%,var(--card));border-color:var(--c)}
+aside button{margin:8px 0;padding:11px;gap:12px;min-height:73px}aside b{font-size:16px}aside small{font-size:13px}aside i{color:var(--mut)}
+button:hover,a:hover{color:var(--a)}.actions .action:first-child{background:var(--card);color:inherit}.action[aria-pressed=true],.actions .action[aria-pressed=true]:first-child{background:var(--a);color:var(--bg)}
+header,footer{flex-wrap:wrap}nav{flex-wrap:wrap}nav button,nav a{font-size:14px;padding:7px 10px}nav button[aria-pressed=true]{color:var(--bg);background:var(--a)}
+.grid{grid-template-columns:minmax(0,2.15fr) minmax(308px,1fr);gap:25px}.actions{margin:12px 0}.intro{margin:22px 0 12px}h1{font-size:clamp(24px,3.1vw,42px)}iframe{border:none;width:100%;height:65vh;background:white;border-radius:12px}
+dialog{max-width:min(92vw,365px);text-align:center;border-radius:16px;padding:22px}dialog::backdrop{background:#000a}dialog img{width:100%;max-width:260px}dialog button{margin:auto}#tech img{width:21px;vertical-align:middle;margin-right:6px}#tech span{display:inline-block;margin-right:16px}#tech{line-height:2.6}#docs{font-size:15px}
+.focus .intro,.focus footer,.focus aside,.focus #details,.focus header b,.focus #share{display:none}.focus .grid{display:block}.focus main{width:96%;max-width:none}.focus header{padding:5px 0;justify-content:center}.focus video,.focus iframe{height:calc(100dvh - 135px)}.focus .actions{justify-content:center}
+[hidden]{display:none!important}aside video{width:64px;height:47px;object-fit:cover;border-radius:5px}
+@media(max-width:820px){.grid{grid-template-columns:100%;gap:6px}aside{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}aside button{margin:0;padding:6px 2px;gap:4px;min-height:62px}aside b{font-size:12px}aside video{width:44px;height:27px}header{gap:5px}nav button,nav a{padding:6px 8px}h2{font-size:23px}.actions{gap:5px}.action,a.action{padding:8px;font-size:13px}.focus video,.focus iframe{height:70dvh}.focus #theme,.focus #th,.focus #en,.focus #qr{display:none}}
 </style>
-<header><b>Kittipot Sangnikornopkao</b><nav aria-label="Language"><button id="th">TH</button><button id="en">EN</button></nav></header>
+<header><b>Kittipot Sangnikornopkao</b><nav><button id="th">TH</button><button id="en">EN</button><button id="theme"></button><button id="qr">QR Code</button><button id="present"></button></nav></header>
 <main><div class="intro"><strong>FULL STACK DEVELOPER</strong><h1 id="heading"></h1></div>
-<div class="grid"><section><video controls playsinline preload="metadata" id="player"></video><p id="err" hidden></p>
-<div class="row"><h2 id="title"></h2><span id="num"></span></div><p id="about"></p><div id="tech"></div>
-<div class="actions"><button class="action" id="copy"></button><a class="action" id="direct" target="_blank" rel="noopener"></a><a class="action" id="download" download></a><input hidden readonly id="manual" aria-label="URL"></div><p role="status" id="msg"></p></section>
-<aside id="list"><small id="menu"></small></aside></div>
-<a id="docs" target="_blank" rel="noopener"></a></main>
-<footer><a href="https://github.com/SangKittipot/portfolio" target="_blank" rel="noopener">GitHub ↗</a><span>Portfolio Version 1.0</span></footer>
+<div class="grid"><section>
+<div class="actions"><button class="action" id="watch"></button><button class="action" id="pdf">PDF</button><a class="action" id="ppt" download>PowerPoint ↓</a><a class="action" id="direct" target="_blank" rel="noopener"></a></div>
+<video id="player" controls playsinline preload="metadata"></video><iframe id="viewer" hidden title="PDF"></iframe><p id="err" hidden></p>
+<div id="details"><div class="row"><h2 id="title"></h2><span id="num"></span></div><p id="about"></p><ul id="high"></ul><div id="tech"></div>
+<div class="actions"><button class="action" id="copy"></button><a class="action" id="download" download>MP4 ↓</a><a id="docs" target="_blank" rel="noopener"></a><input hidden readonly id="manual" aria-label="URL"></div><p role="status" id="msg"></p></div></section>
+<aside id="list"><small id="menu"></small></aside></div></main>
+<footer><nav><a href="https://github.com/SangKittipot" target="_blank" rel="noopener">GitHub ↗</a><a id="repo" href="https://github.com/SangKittipot/portfolio" target="_blank" rel="noopener"></a><a id="resume" hidden download>Resume ↓</a><a id="linkedin" hidden>LinkedIn ↗</a></nav><span>Portfolio Version 1.0</span></footer>
+<dialog id="pop"><b id="caption"></b><br><img id="code" alt="QR"><button id="switchqr"></button><button id="close"></button></dialog>
 <script>
 const projects = [
   {id:'jnc', folder:'JNCPackaging', file:'JNC_MobileVDO.mp4', match:/jnc/i,
@@ -31,52 +44,82 @@ const projects = [
    stack:'Go · React · PostgreSQL · Docker',
    icon:'M6 5Q3 5 2 12L1 18Q2 22 6 18L9 15H15L18 18Q22 22 23 18L22 12Q21 5 18 5Z M5 10H10 M7.5 7.5V12.5 M16 11H16.2 M19 9H19.2'}
 ];
-const $=id=>document.getElementById(id),v=$('player');
-const translations=[
-['Custom packaging quotations','Customers specify box dimensions, preview the box in 3D and request a quotation from the sales team.'],
-['QR code restaurant ordering','Diners scan a table QR code to order and track dishes. Staff manage orders and confirm payments.'],
-['PC game store and Windows Launcher','Players browse games while store administrators manage game files and approve releases for the Windows Launcher.']];
-let en=false,p;
-try{en=localStorage.getItem('gvPortfolioLanguage')==='en'}catch{}
+const codes=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC8UlEQVR4nO2cUW6kMAyGP2+Q+hikHqBHCTfYI632SHsDcpQeYKXwWAnkfUgCmZmndlYwHZwHNIR+kiMs57djKsqnR/zxeQYMMsgggwwyyKDnhKSMDqJ0yDCJwMUlj+EQ8wzaHwqqqpqAkBYBP0N80yw7ZcCpqqpeQvuZZ9D+0FQDQOyd6ji9qAwsIoOvbiHSHWeeQbtB3fVESK8IfkbjT6fEPqFMR5ln0O7QjUcAEEaQkJZOYeluShYPviaD7oGqR3gFJpDwp8xoFKeCd9khWrd48DUZ9B+gKCIi/To9dcivBIT3DhlYcqpxlHkG7R0jtgCwaQaNPUJ8mykR5AjzDNodImeVQWd0xCkhQc4+85xXBT/nv8tjfPA1GXQPVN706HMoaN5+rVFUHbHNmUecAZo6dKwXAPR3v2RtoaOfkWGyesQZoItdowaKEhlytJgh5FvbNc4AsVWnVdN60VY4AC5vLOYRJ4KcyuBVZfAzxB5kgHzwRUjlNs99mzUZ9JVRooDfAoWrQQGXtxPAtQmHxYjnh3ScRKpvfIiO/kOARfR379ZD0cPMM+gAyKs2hcvw/pKDwsWh6IHmGbQ3FN5FcjYxAllMZLcAStw40DyD9q9QwZpkrhWq5NY8dO2nMR3x7FDz9kuMqGWH8nyTnFbFPgXU1iNG2kJUeZpcrWebR5wIatOM2mULQBaaMTfULdZ5ewKoiRGEVGuWI+120qgM0xFPD63KsnZbr4qivP1VaDZzD74mg+6BWmUZEjT9EWwn5FDaJUxHPD3U5hCNnsxjLg4StDROWIx4fqjVEeWIU3MVosQDv+4kYDHiBNBtv5TXKiW17abaLuYRp4Dq8UUtVrsaN6Yud2oT+/XpN1mTQV+Brr/gkZBAQupFY/8XCeOHKNPrLM23PA++JoPugdZcA5raA7gqJmoVwnaNk0DXOiIXp7aOy/yrVitMWT4/dJ1rlExz+/cA3nqozgXdftN1c6tXvx5+TQYZZJBBBhlk0D7QPxYzvPxXBpobAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADCElEQVR4nO2cTY6cMBBGX8VIswSpDzBHMTeLcqS5AT5KHyCSvYwEqixcBqazmklET6C8QJ5untqI0ld/9ojy4ZG+fZwBhxxyyCGHHHLonJDY6JCxdJCG9bNhESjthvEpy3PoeCiqqmoG6H/Zi485KPHeISNBVVX1PXTc8hw6HiomAPpDOogZSK8z0M/oBIhI97zlOXQY1D38LVGXTim3mTgtHZThH/2SQ/8H9GgRSrmpQEDTkFXSqyLx7VnLc+hwqFlEr0CB6iYoN6AIxLduVgrsK1lf/Jkc+gdQqnkFyFg6ZATkew7VDGRkqanGs5bn0NEasROANCAKM5qGQPv2fa37iz+TQ38DUbPKmKkphU79zJZp6tSrquagOvWzZanTF38mh/4GahpRwixRQbbQIr4NQBEUFlGKZ59XgKoeNKEIphYmCqpEnakXXCMuBMlYRKpfSEPQWruO9zWUBHQieM3yAtAaM5g82Ey36EEthHCNuAbULGJ73awOI7duRtR5F3K6RZwassgyjR0kCbNEXQQQqpXUUW4q8f7iXuMCEJsKWABZ/UfQXTxJDSFMMlwjTg3tcg2doLqOlnBYPFmDytWJuEWcGlorVEGt892vOyUILcDIQT2yvBq0CPHewVqIsiLl/UVJg31bZeS/eSaHPjOay5iBXrVeqtdQkwz7TO3iGnFqqFlEbpXK1WGotvDSihLrzW4RZ4bWeoQJRVWLqDNbf8tma+nKLeLM0N5rWM5p5UpMKLBtlx5ZXgpK8mLZRBpAxvr2f9W+hrXJn7g8h46uWUrMgyhlQNPYzdTZkBUIs9gty/HLc+hwaF+hWnteW2urhRXW+vDI8irQdqbL6tlb1lFajSJm74ZfAVr7Gms82T+0Qmka0WauEaeGdvssqzJY7eHdHiqAVrVyizg59MeZLhCIuZ3XSMNPFJZO0+vcSZyOXZ5Dh0OPGrHbPlV7n7uidhuuEWeGHuOIVsUGSy6yzbyvcRFodzaDdWNMOxEeWnk7+/6Iy0Di/5nMIYcccsghhxz6JPQb1qCzgcX10Z4AAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC5UlEQVR4nO2cTW6cQBCFX6XZww18lOZmUY6UG8BR5gCWmqWlRi+LqqLxeOVYAQeKFdPDp2lE6dUvI8Snj/nH5xkgoIACCiiggAK6JiR2dJBx6YB58LURqwCLXzCesr2AjocySbIAQP9mDz6XRGDpICMSSZLvoeO2F9Dx0GICwAkAcgEwv1QAfdU1EenO215Ap0EyLh04LR2QyyquEf/glwL6nlD39JkAgXlM4DwUyvxCyHnbC+g0qCfVYQAwr4FFBPlhNkOynre9gI6GZhERGcxryAhAfpa0FTRXTTXO2l5AR3uNXSl7HhI0ntQzrMJ3Fxy6vYAOh6BZZS6WZnDqucs07WNJ5NRXy1Knb35PAX0Fco1YUpVMQPJDTBHy7wHAIqAKxRLZ5x0g1wiaFNiaioKJBzKtMhEacReIv0RES1K5JIoMqyA/RNQOAIATUtQsbwCpJxAgVWARjSz9yacKLUoMrxD0q7uNb35PAX0FgkeRieYc0ByGdzMyKzj1VS8Or3FpyB9yb8bgZgHvftFsoxlIWMSlITQVsLARyWLMLZ70ECIs4g6QaYQmF4CahZYnWLYaBUIjbgPtLEL1gG1SArZmkxKRfd4C2iJLwJTBLaKFl8/fhkVcGdpFlnsTULXwNfRWxAqNuD609TU8UphggUMLL7W5MSE04g7QvordelksrZRd/Uxz07CIi0MeOLBukcIWSqpQwAdoIrK8EzQPnk20s8w3HZFxT3Le9gI6vK+hPfBlgDY3sAw6ZwkgVdFLynr89gI6HNq8xr5ira5jSzg0zWjVivAa14faO116zIOHEDono8P60Q2/A/RxYqZ/anPANcLPQiMuDe3mLPft7zZD1VqhJeoRd4Ce3+ARIFViAXyA5hUE1o7zS+0kT8duL6DzocwKGQH4fHaivi++VTT/v3sK6DPHUxzReuCWXBQ7i77GTaB97xM+GLOfk+k95Iz5iHtAEv9MFlBAAQUUUEAB/SX0B3JHsSt+t+tUAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC6ElEQVR4nO2cTW7bMBBG31QCspSBHMBHoW7Wq4lH6QECUMsANL4uSEpKU6AI3EquNVwINqMHjODJ8Jsf28SXV/z2dQYccsghhxxyyKHnhKyuHpjNNpdo9VVZ4yHmObQ/FCRJqW7aOGSIV4mgjI10kiR9hPYzz6H9oXkJAIOkaX6RjdzMRrriBzWCHGSeQ8dB0XqI14wmOmmaezQ9jnkO/Wuo/7x1M0ICC+nWK47Yp5LFgz+TQ/dAzSMGATNYEBiAonUyhlRu2LrFgz+TQ38BimZmdgGY+3Kx7wkIP3ps5FZSjaPMc2jvGLEGAEFGzKB4wYjXd6sR5AjzHNodomSVQVVKEhLAkKl7gwRDLveVNT34Mzl0D1RjRLwkWdDNFC9AmJBBJ5j7XE8SwMK0r3kO7Q61//3UiZC6WqYKkjQNmbK3vKp/ePBncugeqJ4a9ZiQgK46CENm4wwMfmqcAVp0RHWGFgqacCg6ghoo3CNOA8ULlEARr7ls2QgUCRFSfVv3/o9ncug+HQFNTEBtbtBtkxA8RpwCaqdGWhRFa21pgpJ9VleRe8R5IE3UIYmmJ5vaZO6xEdrBcoh5Dh2kLMMaLVJNOFoyWrMOjxHPD210BDXxBBi0lCeWxDOB1yOeH9rWI9ZLKUCU1WSFV7FPBtXpGJhftI7IrJHhYPMc2gtaClFLeGiaoa6lQiVlPzVOAH2oYq/CgTUt7WrI8L7GOaAWI2gftxJs3i4Zhvc1TgJt5yOU1vbFKjSbhPAK1TmgbQ6xqVmWeJBLS6Mqy8F1xBmgMgrTBii7LADFsc9AJ+JVGPNrGZvR3uY5dBS0SIhWyn43G9uc/hoebDzGPIcO6XTVXKNlGKu2qHe6sjwF9Os3eIzhrVe8YIqXNyxM7ybm12xw6/3UeH7otzHiQ6er+9AH8xjx7NCm97lpdpY1LMVMFldxj3h2aJmTAbbDMsvPAzSP8Bmqk0Cfv+b75+W/TOaQQw455JBDDgH8BJahyxMadcZ2AAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC80lEQVR4nO2cXWrrMBCFz1wZ8ihDF9ClyDsr3Zm1lCygID1ekDn3QT+W83IpoXZqjx5C7OSjElFmzpxRKsS3h//zfQZQSCGFFFJIIYXOCUkZQ3021nsTFgFifcN0yPQU2h9yJMmweckFQ3gZIBMMSZJbaL/pKbQ/FEsA4GwT4AIA/57ya5wBiMhw3PQUOgySj/sAznEAXFgk35t+4i8p9JrQ8HBNP5oEPxnQj4EC+zUQ8ajpKXQYZEnOQI4M8hEAIIrA3W+UCQDJdNz0FNob8q3CmGCygJSPYJqhueRS46jpKbR31uisbP/+VwCbQD8aAFgEsFuv+8XXpNAzEHJV6UIpKTjbhLXSLJfBsBQhJDm/+JoUeh7KEgK2KAWZgFKCIg5ADhRRq88rQDkerKEAjimbU5wt6yUT8n7RGHF66DFDAFVZZguz7Yi6QXRHnBwqmcDNywDEGwVYpOpIk+DHQPHjFwR2qWnjxdek0DNQpyxLc6OOnDpaJlklp8aIU0P1a2/TQMQx16EC+zUUoWkTiPhGcfebdrouANWvPQxrjCgCsupJEkVblAaoxohTQ12tkYcjmSMDQ/MoYGoS0R1xdghVNqTSuXDBsDoT9dl6T2uN00O9sgRQPv2u3GzNDRegyvICUK8j1lyRH9q2QLUiNEacH+qyRgkUtuyDzsJsvXKNEVeBZIq3EiPmeON6fIqfI0DeBwAw+aTEL1mTQk/GiN6mqurBsFjZAVBleRGoVZ91X8ytuHDcyAr1LK8B1Vpja2XPQC8mALSel+6Ik0Nd1sh7I49mYK8WJjRGXAhaf9NVjkY0CZHPycQBnTPxO9ak0NNZo88QAV3+KDEC0KxxAWjTDW/t72xA2NbuAtSzvCokk02ouUIEfqzu5ed7gkwHT0+hH4ceYwSAXkfU5sZGgWqMODP0qCPWI/prm2M1p1RHnB8qZ6h8Nq0NxNWCgn66UfKPd+KNgviWuPf0FNodEv7/PY9D/zOZQgoppJBCCikEAP8ArZO6xy24mC0AAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC8klEQVR4nO2cQW7bMBBF31QCvKSBHMBHkW7WM/UG0lF8AAPS0oCM3wVJiU66aOrUcqQhEMGJ/WASGgz/fI5i4tOj//F5BhxyyCGHHHLIoW1ClkYNjGZ/usTRrjI9h54PNZKkASBMWBsm6E+KstNaKkmS7qHnTc+h50NjTgC9HaRuPMhabmZtyGERM8hK03NoXcjsNKGOSurG+uP733FNDv3l+Hi/w4AArBlutfoWE+MXfJND3wPKEREEjCkOaDpQb5WMMGDNLyidrBdfk0NfAPVmZnYEGA+CscZ+DkBzrgFusdRYa3oOPTtHLAlAcI03Xv0Roz9dTfcZ4uXX5NAjELGqbJSkJM0AECbS38IUf9Uyuhdfk0OPQCkiCJIUw4JoT0SPoqNS8bnGI2LrUI4IKklDlWyqeOPDBM1QFa88IrYPzTliAkIZG3GvWIIhpRGPiF1A6gDpXEf1YG24WgoLKtEfQR03rzV2ABX6IGaBLiuKQkc0OWX4rrF9qKwhNEA+7pqDYS5CloLDI2LLUFl9KieFuInES5CyqPSI2AOUHarxiEE1GWGAdLnUMNZT/GR/vDx/eg6tBFk7q4fUIlNDcz4IuBmEq0WjYp3pObSCjhhIx99RR2Q9WfpXA64sdwDNyjKZ1TRanAmKV+5i7wTKYjEKSKBwqIDkY94Pj4gtQ8WukerLIdUaaSw+ptyP2A9kdpIWKWktc1l6rqNdae148M7bHUCzC0GSEM1APheP28l0fzzqOWLjUE4FQ9YMKQSy0Fw0pjtU+4DuXGwlzZAe38gpI596uI7YAxQ9y3yoWU3q26WHrhL9SRjj2wRjnd948TU59AhU9kapOL6Yim1iaanyHLF9qNARyaSM1eccG9mZcGW5E+j9EzwWf8LF1B8vWNNdTYxvk8Gt9l1jf1BKA+dDtCfSE6C5tc7alafn0H+H3uuIfNIFuaVqArizsn3X2DI092IDkBor0ynoXHPiPVT7gcz/M5lDDjnkkEMOOfSP0G/9fONQ6V4V8AAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC4UlEQVR4nO2cUW6jMBRFzx2Q+mmkWUCWAjurZkndAV7KLGAk+IwEevNhG9z0q9OKZMLLByKJj2LE1eO+a7cyPv2KPz7PgEMOOeSQQw459JyQ8qtFA0CUpGFuAVbBXAYMd5meQ8dDvZmZTWC/JAGNAas0pLPGzMzsPXTc9Bw6Hpq3AkBjep1WETtIBwBJ7f2m59BhUHvzXgAGhgh/WotDu3zPLzn030P9dNQvOfRAUKkRwYAZ6N9+AqytxW4y9baK/g3qJOvBr8mhb4CiJKnLH2qYX0yvv1tgfskeU8ly3mV6Dh1dI6oCEC/XdOMtdoh4WcgV5B7Tc+hwiNRV9mZWjEOT+9Ax2DshhDzOxge/Joe+AhVFTGBjWDCbsiLIoUTWho0llHBFPDW01YiFIgszGwH6qTGz9EVjWS+uiGeHKkWkx0S++7kc0E+NQXq74E+N54fY02mzqdm0sZDO8kNkl4Ur4smhShG5AKTzpjw6zAx2g+GKOAmUbvws6TUVhVWpuYjdKphbpG71POIE0G2NyJ9NwFYoqjbDa8RJoGQcmKXkGWLXmI3hmtbF9TrhNeIsUJVQlV4DUmWwbc+EFYPhNeJEULYLxMuChrAgdaQDURKE5QN03PQcOgqqM8ucOCywxZXJXm7jvEY8P1TnESM5dshxZYknSAIJnlCdASqK2CJqK5lllVCNYcF9xKmg1G5GtUiXYheisq0oUbb7iDNAdUux9xpbZYBqL7avdJ0BepdQlZx6XwWtBvauiFNAdQ9RdR0TkDLLsO+n8XWNM0B1jahaiolqaWv3Ea6I00D9biY2WaTD3LKrRMN9pufQXRKqVAoqM1G6zzwyeEJ1Buj2b7oMrjIAiwIRrqJ/64BZZc/2g1+TQ1+BbhVBMhNzhxEmxNxizOmLEkg8+DU59B1QyKubKZeC7BlSKBG7sgf3XtNz6DDoY69BbS/TWb/3pu4jnh2S/2cyhxxyyCGHHHLoH6G/yPujiUY0XqQAAAAASUVORK5CYII="];
+const linkedInURL = "";
+const site='https://sangkittipot.github.io/portfolio/', repo='https://github.com/SangKittipot/portfolio', $=id=>document.getElementById(id),v=$('player'),online=location.protocol==='https:';
+const get=k=>{try{return localStorage.getItem(k)}catch{}},save=(k,x)=>{try{localStorage.setItem(k,x)}catch{}};
+let en=get('gvPortfolioLanguage')==='en',light=get('portfolioTheme')==='light',focusMode=false,p,isPDF=false,allQR=false;
 const tr=(a,b)=>en?b:a;
+projects.push({id:'cloth',title:'Maison Lune',folder:'ClothEcom',stack:'Next.js · Node.js · MySQL',icon:'M8 3 2 7 5 12 7 11V21H17V11L19 12 22 7 16 3Q12 10 8 3Z'},
+{id:'pm',title:'PM Monitor',folder:'PMBox',icon:'M3 7H15Q21 7 18 3 M3 12H20 M3 17H13Q19 17 16 21'},
+{id:'waste',title:'Waste Recycling',folder:'WasteRecycling',icon:'M7 9 12 2 17 10 M12 9 17 10 18 5 M18 13 22 20H13 M16 17 13 20 16 23 M9 20H2L6 12 M2 13 6 12 7 16'});
+const rows=[
+['JNC_Packaging_Portfolio','Custom packaging quotations','Customers configure a box, preview it in 3D and request a quotation from the sales team.','ระบุขนาด ชนิดกระดาษ และสีพิมพ์|พนักงานรับงานและออกใบเสนอราคา','Specify dimensions, paper grade and print colours|Staff assign requests and issue quotations'],
+['Krua_Lopbaan_Portfolio','QR ordering for restaurants','Diners scan a table QR code to order food and track each dish. Staff manage orders and payments.','ปรับส่วนประกอบอาหารและสั่งเพิ่มจากโต๊ะ|ติดตามสถานะอาหารและเรียกเช็กบิล','Customise dishes and order more from the table|Track individual dishes and request the bill'],
+['Game_Vault_Portfolio','PC game store and launcher','Players browse games and test checkout. Administrators review game files and publish approved builds.','ค้นหาเกมและบันทึกลง Wishlist|จำลองการซื้อและตรวจสิทธิ์ในคลังเกม','Filter games and save them to a wishlist|Simulate checkout and check library access'],
+['ClothE_com_Portfolio','Clothing e-commerce','Shoppers browse clothing, adjust quantities and download an invoice.','ค้นหาสินค้าจากชื่อหรือหมวดหมู่|ตรวจยอดสินค้าและค่าจัดส่งบนใบแจ้งหนี้','Search by name or category|Check items and shipping fees on the invoice','ร้านเสื้อผ้าออนไลน์','ลูกค้าเลือกเสื้อผ้า ปรับจำนวนในตะกร้า และดาวน์โหลดใบแจ้งหนี้ได้หลังสั่งซื้อ'],
+['Particulate-Matter-Monitor-Portfolio','Particulate matter monitoring','Explore the particulate matter monitoring project in the presentation.','','','ระบบตรวจวัดฝุ่น','ดูภาพและรายละเอียดการทำงานของระบบตรวจวัดฝุ่นในเอกสารประกอบ'],
+['Waste-Recycling-Final-Year-Portfolio','Recycling rewards','A web application for a recycling rewards programme.','','','ระบบสะสมแต้มรีไซเคิล','เว็บแอปพลิเคชันสำหรับสะสมแต้มจากการนำขยะมารีไซเคิล']];
+const path=(q,f)=>'./'+q.folder+'/'+encodeURIComponent(f);
 projects.forEach((q,i)=>{
- const b=q.button=document.createElement('button');b.style.setProperty('--c',['#69e4cd','#ffad82','#bda5ff'][i]);
- b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="'+q.icon+'"/></svg><span><b>'+q.title+'</b><small></small></span><i>0'+(i+1)+'</i>';
- b.onclick=()=>{if(p!==q){location.hash=q.id;select()}v.play().catch(()=>{})};$('list').append(b)
+ q.i=i;q.pdf=rows[i][0]+'.pdf';q.ppt=i<4?rows[i][0]+'.pptx':null;
+ const b=q.b=document.createElement('button');b.style.setProperty('--c',['#69e4cd','#ffad82','#bda5ff','#e9bb68','#64bfff','#96cd70'][i]);
+ b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="'+q.icon+'"/></svg><span><b>'+q.title+'</b><small></small></span><i>0'+(i+1)+'</i>';
+ b.onclick=()=>{location.hash=q.id;choose()};$('list').append(b);
+ if(q.file&&!navigator.connection?.saveData){const t=document.createElement('video');t.muted=true;t.playsInline=true;t.preload='metadata';t.onloadedmetadata=()=>{if(t.duration>1)t.currentTime=1};t.onseeked=()=>{const icon=b.querySelector('svg');if(icon)icon.replaceWith(t)};t.src=path(q,q.file)}
 });
-function draw(){
- const i=projects.indexOf(p);
+function paint(){
+ let i=p.i,a=rows[i];document.body.classList.toggle('light',light);document.body.classList.toggle('focus',focusMode);
  document.documentElement.lang=en?'en':'th';
- const words={heading:['แฟ้มผลงานด้านการพัฒนาซอฟต์แวร์','Software Development Portfolio'],menu:['เลือกวิดีโอผลงาน','PROJECT VIDEOS'],direct:['เปิดวิดีโอเต็มแท็บ ↗','Open video ↗'],download:['ดาวน์โหลด MP4 ↓','Download MP4 ↓'],copy:['คัดลอกลิงก์คลิป','Copy video link'],docs:['ดูเอกสารของ '+p.title+' บน GitHub ↗','View '+p.title+' documents on GitHub ↗'],err:['เปิดคลิปไม่ได้ กรุณาตรวจสอบไฟล์ ','Unable to play this file. Check ' ]};
- for(const [k,a] of Object.entries(words))$(k).textContent=tr(...a);
- $('err').textContent+=p.folder+'/'+p.file;
+ const labels={heading:['แฟ้มผลงานด้านการพัฒนาซอฟต์แวร์','Software Development Portfolio'],menu:['เลือกผลงาน','PROJECTS'],present:focusMode?['ออกจากโหมดนำเสนอ','Exit presentation']:['นำเสนอ','Present'],theme:light?['โหมดมืด','Dark']:['โหมดสว่าง','Light'],watch:['วิดีโอ','Video'],direct:isPDF?['เปิด PDF ↗','Open PDF ↗']:['เปิดคลิป ↗','Open video ↗'],copy:['คัดลอกลิงก์','Copy link'],docs:['โฟลเดอร์โครงการ ↗','Project folder ↗'],repo:['ผลงานทั้งหมด ↗','Repository ↗'],close:['ปิด','Close'],switchqr:allQR?['เฉพาะโปรเจกต์นี้','This project']:['รวมทุกโปรเจกต์','All projects'],err:['เปิดไฟล์ไม่ได้ ลองเปิดในแท็บใหม่หรือดูโฟลเดอร์โครงการ','Unable to load this file. Try a new tab or the project folder.']};
+ for(const [k,a] of Object.entries(labels))$(k).textContent=tr(...a);
  document.title=p.title+' | '+$('heading').textContent+' | Kittipot Sangnikornopkao';
- $('th').setAttribute('aria-pressed',!en);$('en').setAttribute('aria-pressed',en);
- $('msg').textContent='';$('manual').hidden=true;
- $('title').textContent=p.title;$('num').textContent='0'+(i+1)+' / 03';
- $('about').textContent=tr(p.about,translations[i][1]);$('tech').textContent=p.stack;
- $('docs').href='https://github.com/SangKittipot/portfolio/tree/main/'+p.folder;
- projects.forEach((q,n)=>{q.button.setAttribute('aria-pressed',p===q);q.button.querySelector('small').textContent=tr(q.label,translations[n][0])})
+ for(const [k,x] of Object.entries({th:!en,en,watch:!isPDF,pdf:isPDF}))$(k).setAttribute('aria-pressed',x);
+ $('title').textContent=p.title;$('num').textContent='0'+(i+1)+' / 06';$('about').textContent=tr(p.about||a[5],a[2]);$('high').replaceChildren();
+ for(const x of tr(a[3],a[4]).split('|').filter(Boolean)){let li=document.createElement('li');li.textContent=x;$('high').append(li)}
+ $('tech').replaceChildren();if(p.stack)for(let x of p.stack.split(' · ')){
+ const id={'Node.js':'nodejs','React Native':'react','Next.js':'nextjs'}[x]||x.toLowerCase(),span=document.createElement('span');
+ if(online){let img=new Image();img.alt='';img.onerror=()=>img.remove();img.src='https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/'+id+'/'+id+'-original.svg';span.append(img)}
+ span.append(x);$('tech').append(span)}
+ $('docs').href=repo+'/tree/main/'+p.folder;
+ $('watch').hidden=!p.file;$('download').hidden=!p.file;$('ppt').hidden=!p.ppt;
+ if(p.ppt)$('ppt').href=path(p,p.ppt);
+ $('direct').href=path(p,isPDF?p.pdf:p.file);if(p.file)$('download').href=path(p,p.file);
+ projects.forEach((q,n)=>{q.b.setAttribute('aria-pressed',q===p);q.b.querySelector('small').textContent=tr(q.label||rows[n][5],rows[n][1])});
+ $('caption').textContent=allQR?'Kittipot Sangnikornopkao':p.title;$('code').src=codes[allQR?6:i];
 }
-for(const l of ['en','th'])$(l).onclick=()=>{en=l==='en';try{localStorage.setItem('gvPortfolioLanguage',l)}catch{}draw()};
-function load(){
- $('err').hidden=true;v.src='./'+p.folder+'/'+encodeURIComponent(p.file);
- $('direct').href=$('download').href=v.src;v.setAttribute('aria-label',p.title)
+function display(){
+ v.pause();v.hidden=isPDF;$('viewer').hidden=!isPDF;$('err').hidden=true;
+ if(isPDF)$('viewer').src=path(p,p.pdf);else if(v.getAttribute('src')!==path(p,p.file))v.src=path(p,p.file);
+ $('msg').textContent='';$('manual').hidden=true;paint()
 }
-function select(){
- const next=projects.find(q=>q.id===location.hash.slice(1))||projects[0];
- if(p===next)return;p=next;load();draw()
+function choose(){
+ const [id,mode]=location.hash.slice(1).split('/'),q=projects.find(x=>x.id===id)||projects[0],pdf=!q.file||mode==='pdf';
+ if(q===p&&pdf===isPDF)return;p=q;isPDF=pdf;display()
 }
-v.onerror=async()=>{
- const q=p;if(location.protocol==='https:'&&!q.tried){
- q.tried=true;try{const r=await fetch('https://api.github.com/repos/SangKittipot/portfolio/contents/'+q.folder+'?ref=main');
- const files=(await r.json()).filter(f=>f.type==='file'&&/\.mp4$/i.test(f.name));
- if(q!==p)return;if(files.length===1&&files[0].name!==p.file){p.file=files[0].name;load();draw();return}}catch{}}
- if(p===q)$('err').hidden=false
-};
-$('copy').onclick=async()=>{
- const url='https://sangkittipot.github.io/portfolio/#'+p.id;
- try{await navigator.clipboard.writeText(url);$('msg').textContent=tr('คัดลอกลิงก์แล้ว','Link copied')}catch{$('manual').hidden=false;$('manual').value=url;$('manual').select()}
-};
-window.addEventListener('hashchange',select);select()
+$('watch').onclick=()=>{location.hash=p.id;choose();v.play().catch(()=>{})};
+$('pdf').onclick=()=>{location.hash=p.id+'/pdf';choose()};
+for(const lang of ['en','th'])$(lang).onclick=()=>{en=lang==='en';save('gvPortfolioLanguage',lang);paint()};
+$('theme').onclick=()=>{light=!light;save('portfolioTheme',light?'light':'dark');paint()};
+$('present').onclick=()=>{focusMode=!focusMode;paint();window.scrollTo(0,0)};
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&focusMode&&!$('pop').open){focusMode=false;paint()}});
+$('copy').onclick=async()=>{const url=site+'#'+p.id+(isPDF?'/pdf':'');try{await navigator.clipboard.writeText(url);$('msg').textContent=tr('คัดลอกลิงก์แล้ว','Link copied')}catch{$('manual').hidden=false;$('manual').value=url;$('manual').select()}};
+$('qr').onclick=()=>{allQR=false;paint();$('pop').showModal()};$('switchqr').onclick=()=>{allQR=!allQR;paint()};$('close').onclick=()=>$('pop').close();
+v.onerror=()=>{if(!isPDF)$('err').hidden=false};
+if(linkedInURL){$('linkedin').href=linkedInURL;$('linkedin').hidden=false}
+window.addEventListener('hashchange',choose);choose();
+if(online)fetch('https://api.github.com/repos/SangKittipot/portfolio/git/trees/main?recursive=1').then(r=>r.json()).then(({tree})=>{
+ if(!tree)return;
+ const names=tree.filter(f=>f.type==='blob').map(f=>f.path);
+ if(names.includes('Resume.pdf')){$('resume').href='./Resume.pdf';$('resume').hidden=false}
+ const prev=isPDF?p.pdf:p.file;
+ for(const q of projects){
+ const files=names.filter(x=>x.startsWith(q.folder+'/')&&x.split('/').length===2).map(x=>x.split('/')[1]);
+ for(const [k,ext] of [['pdf','.pdf'],['ppt','.pptx'],['file','.mp4']]){
+ if(k==='file'&&!q.file)continue;
+ const xs=files.filter(x=>x.toLowerCase().endsWith(ext));
+ if(xs.length===1)q[k]=xs[0];else if(k==='ppt'&&files.length&&!xs.length)q.ppt=null
+ }}
+ if(prev!==(isPDF?p.pdf:p.file))display();else paint()
+}).catch(()=>{});
 </script></html>
