@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kittipot Sangnikornopkao • Project demos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f6fc;background:#101319;font:16px/1.6 system-ui,Tahoma,sans-serif}main,header{width:92%;max-width:1220px;margin:auto}header,nav,.row,.choice,footer{display:flex;align-items:center;justify-content:space-between}header{padding:25px 0;border-bottom:1px solid #303640}header strong{font-size:17px;letter-spacing:-.4px}a{color:#86e7cc;text-decoration:none}a:hover{text-decoration:underline}header a,footer{font-size:14px}small{color:#82e6c9;letter-spacing:2px;font-weight:700}h1{font-size:clamp(29px,4.5vw,54px);letter-spacing:-1.5px;line-height:1.25;margin:26px 0 24px}.grid{display:grid;grid-template-columns:2.3fr 1fr;gap:28px}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#040609;border-radius:13px}aside{min-width:0}nav{display:block;margin-top:12px}.choice{width:100%;background:transparent;color:inherit;text-align:left;border:1px solid #303742;border-radius:12px;cursor:pointer;padding:20px 15px;margin:0 0 12px;font:inherit}.choice:hover{background:#232932}.choice[aria-pressed=true]{background:#16312e;border-color:#5ecfb2}.choice span{flex:1;margin:0 12px}.choice b{font-size:18px}.choice em{display:block;font-size:13px;font-style:normal;color:#b8c2ce}.choice i{font:normal 14px monospace;color:#82e6c9}.choice svg{width:28px;height:28px;stroke:#8de5d0;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.row{margin-top:20px;gap:15px;flex-wrap:wrap}h2{margin:0;font-size:26px}p{color:#c6cfdc;margin:8px 0}#stack{font:14px/1.8 monospace;color:#83e4c7}#error{padding:14px;background:#382724;color:#ffe0ce;border-radius:8px}footer{color:#aab5c6;margin:36px 0;padding-top:20px;border-top:1px solid #303640}button:focus-visible,a:focus-visible{outline:3px solid #ffd36d}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:18px}header strong{font-size:14px}header{padding:18px 0}.choice{padding:12px}.row{margin-top:12px}h2{font-size:21px}footer{font-size:12px}.choice em{font-size:12px}video{max-height:70vh}}
+</style>
+</head>
+<body>
+<header><strong>Kittipot Sangnikornopkao</strong><a href="https://github.com/SangKittipot/portfolio" target="_blank" rel="noopener">GitHub ↗</a></header>
+<main>
+<h1>Project demos <small style="font-size:14px">V2.1</small></h1>
+<div class="grid">
+<section>
+<video id="player" preload="metadata" playsinline controls aria-label="วิดีโอสาธิตโปรเจกต์"></video><p><a id="direct" target="_blank" rel="noopener"></a></p>
+<p id="error" role="status" hidden></p>
+<div class="row"><h2 id="title"></h2><a id="download" download>ดาวน์โหลด MP4 ↓</a></div>
+<p id="about"></p><div id="stack"></div>
+</section>
+<aside><small>เลือกโปรเจกต์</small><nav id="list" aria-label="รายการวิดีโอ"></nav></aside>
+</div>
+<footer><span>Full Stack &amp; Mobile Development</span><span>Portfolio</span></footer>
+</main>
+<script>
+const projects = [
+  {id:'jnc', folder:'JNCPackaging', file:'JNC_MobileVDO.mp4', match:/jnc/i,
+   title:'JNC Packaging', label:'ระบบขอใบเสนอราคากล่อง',
+   about:'ลูกค้ากำหนดสเปกกล่อง ดูตัวอย่าง 3 มิติ และส่งคำขอให้ฝ่ายขายจัดทำใบเสนอราคาได้ในระบบเดียว',
+   stack:'Python · Django · JavaScript · PostgreSQL',
+   icon:'M2 7 12 2 22 7 12 12Z M2 7V17L12 22 22 17V7 M12 12V22 M7 4.5 17 9.5'},
+  {id:'krua', folder:'KruaLopbaan', file:'Krua LopbaanVDO.mp4', match:/krua|lopbaan|ครัว/i,
+   title:'Krua Lopbaan',label:'ระบบสั่งอาหารด้วย QR Code',
+   about:'ลูกค้าสแกน QR Code ที่โต๊ะเพื่อสั่งอาหารและติดตามสถานะ ส่วนพนักงานจัดการออเดอร์และยืนยันการชำระเงิน',
+   stack:'React · React Native · Node.js · PostgreSQL',
+   icon:'M2 12H22C21 18 18 20 12 20S3 18 2 12Z M8 22H16 M7 9C3 6 10 5 7 2 M13 9C9 6 16 5 13 2 M19 9C15 6 22 5 19 2'},
+  {id:'game', folder:'GameShop', file:'GameShopVDO.mp4', match:/game/i,
+   title:'GameVault',label:'ร้านเกมและ Windows Launcher',
+   about:'ผู้เล่นเลือกดูเกมผ่านหน้าร้านออนไลน์ ส่วนผู้ดูแลจัดการไฟล์เกมและอนุมัติเวอร์ชันสำหรับ Windows Launcher',
+   stack:'Go · React · PostgreSQL · Docker',
+   icon:'M6 5Q3 5 2 12L1 18Q2 22 6 18L9 15H15L18 18Q22 22 23 18L22 12Q21 5 18 5Z M5 10H10 M7.5 7.5V12.5 M16 11H16.2 M19 9H19.2'}
+];
+const el=id=>document.getElementById(id);
+const player=el('player');
+let active, found;
+function choose(p){
+  active=p;
+  player.pause();
+  el('error').hidden=true;
+  el('title').textContent=p.title;
+  el('about').textContent=p.about;
+  el('stack').textContent=p.stack;
+  player.setAttribute('aria-label',p.title);
+  player.src='./'+p.folder+'/'+encodeURIComponent(p.file);
+  el('download').href=player.src; el('direct').href=player.src; el('direct').textContent='เปิดไฟล์โดยตรง ↗  '+p.folder+'/'+p.file;
+  for(const item of projects)item.button.setAttribute('aria-pressed',String(p===item));
+}
+projects.forEach((p,i)=>{
+  const button=document.createElement('button');
+  button.className='choice';
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p.icon+'"/></svg><span><b>'+p.title+'</b><em>'+p.label+'</em></span><i>0'+(i+1)+'</i>';
+  button.onclick=()=>{if(active!==p)choose(p);location.hash=p.id;player.play().catch(()=>{});};
+  p.button=button;el('list').appendChild(button);
+});
+function selectHash(){
+  const p=projects.find(x=>x.id===location.hash.slice(1))||projects[0];
+  if(active!==p)choose(p);
+}
+window.addEventListener('hashchange',selectHash);
+player.onerror=async()=>{
+  const target=active;
+  if(location.protocol==='https:'||location.protocol==='http:'){
+    if(!target.found)target.found=fetch('https://api.github.com/repos/SangKittipot/portfolio/contents/'+target.folder+'?ref=main')
+      .then(r=>r.ok?r.json():[]).catch(()=>[]);
+    const files=await target.found;
+    if(active!==target)return;
+    const options=files.filter(f=>f.type==='file'&&/\.mp4$/i.test(f.name));
+    if(options.length===1&&target.file!==options[0].name){
+      target.file=options[0].name;choose(target);return;
+    }
+  }
+  el('error').textContent='เปิดคลิป '+target.folder+'/'+target.file+' ไม่ได้ โปรดตรวจชื่อไฟล์และรูปแบบวิดีโอ หรือลองดาวน์โหลดด้านล่าง';
+  el('error').hidden=false;
+};
+selectHash();
+</script>
+</body>
+</html>
